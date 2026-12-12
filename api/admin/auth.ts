@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin';
+import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin.js';
 import {
   checkLoginRateLimit,
   clearLoginFailures,
@@ -15,7 +15,7 @@ import {
   verifyCsrfOrigin,
   verifyPassword,
   verifySessionToken,
-} from '../_lib/security';
+} from '../_lib/security.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   setNoStoreHeaders(res);

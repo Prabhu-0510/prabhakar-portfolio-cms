@@ -1,14 +1,14 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { del } from '@vercel/blob';
-import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin';
-import { requireAdminSession } from '../_lib/security';
+import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin.js';
+import { requireAdminSession } from '../_lib/security.js';
 import {
   isValidCategory,
   sanitizeFileName,
   sanitizeSlug,
   validateBlobReference,
   validatePdfMetadata,
-} from '../_lib/documentValidation';
+} from '../_lib/documentValidation.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   const session = requireAdminSession(req, res);

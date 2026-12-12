@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSupabaseAdmin } from './supabaseAdmin';
+import { getSupabaseAdmin } from './supabaseAdmin.js';
 
 const SESSION_COOKIE_NAME = 'pa_admin_session';
 const SESSION_TTL_SECONDS = 60 * 60 * 12; // 12 hours

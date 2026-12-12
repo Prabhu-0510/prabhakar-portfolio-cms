@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { isSupabaseConfigured } from './_lib/supabaseAdmin';
-import { isAdminAuthConfigured } from './_lib/security';
+import { isSupabaseConfigured } from './_lib/supabaseAdmin.js';
+import { isAdminAuthConfigured } from './_lib/security.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'GET') {

@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin';
+import { getSupabaseAdmin, isSupabaseConfigured } from '../_lib/supabaseAdmin.js';
 import {
   checkLoginRateLimit,
   clearLoginFailures,
@@ -11,7 +11,7 @@ import {
   recordFailedLogin,
   setNoStoreHeaders,
   verifyCsrfOrigin,
-} from '../_lib/security';
+} from '../_lib/security.js';
 
 function resolveSafeResetBaseUrl(req: VercelRequest): string | null {
   const configuredProdHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;

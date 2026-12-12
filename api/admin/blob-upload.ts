@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
-import { requireAdminSession } from '../_lib/security';
-import { MAX_UPLOAD_SIZE_BYTES } from '../_lib/documentValidation';
+import { requireAdminSession } from '../_lib/security.js';
+import { MAX_UPLOAD_SIZE_BYTES } from '../_lib/documentValidation.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
