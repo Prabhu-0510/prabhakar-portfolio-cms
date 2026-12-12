@@ -42,12 +42,13 @@ export const AcademicAchievementsSection: React.FC = () => {
 
   const handleOpenCertificate = (item: AcademicAchievement) => {
     const cmsDocs = getDocsForTarget('project:newscat-framework');
+    const docs = cmsDocs.length > 0 ? cmsDocs : [item.certificateDoc];
     setSelectedAwardGroup({
       id: `achievement-${item.id}`,
       groupLabel: 'Academic Award Certificate',
       title: item.title,
       subtitle: item.associatedProject,
-      documents: [item.certificateDoc, ...cmsDocs],
+      documents: docs,
     });
   };
 

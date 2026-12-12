@@ -196,11 +196,8 @@ export const ExperienceSection: React.FC = () => {
 
   const handleViewCertificate = (item: ExperienceItem) => {
     const cmsDocs = getDocsForTarget(`experience:${item.id}`);
-    const baseDocs =
-      item.certificateDoc && (item.certificateDoc.uploaded || cmsDocs.length === 0)
-        ? [item.certificateDoc]
-        : [];
-    const combinedDocs = [...cmsDocs, ...baseDocs];
+    const baseDocs = item.certificateDoc ? [item.certificateDoc] : [];
+    const combinedDocs = cmsDocs.length > 0 ? cmsDocs : baseDocs;
     if (combinedDocs.length === 0) return;
     setSelectedCertGroup({
       id: item.id,

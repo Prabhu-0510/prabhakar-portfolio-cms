@@ -68,12 +68,13 @@ export const EducationSection: React.FC = () => {
 
   const handleOpenDocuments = (qual: EducationQualification) => {
     const cmsDocs = getDocsForTarget(`education:${qual.id}`);
+    const activeDocs = cmsDocs.length > 0 ? cmsDocs : qual.documents;
     setSelectedDocGroup({
       id: qual.id,
       groupLabel: qual.level,
       title: qual.degree,
       subtitle: qual.institution ?? `${qual.degree} — Verified Academic Record`,
-      documents: [...qual.documents, ...cmsDocs],
+      documents: activeDocs,
     });
   };
 
@@ -112,7 +113,9 @@ export const EducationSection: React.FC = () => {
 
           <div className="space-y-8 lg:space-y-10">
             {qualifications.map((qual, index) => {
-              const uploadedCount = qual.documents.filter((d) => d.uploaded).length;
+              const cmsDocs = getDocsForTarget(`education:${qual.id}`);
+              const activeDocs = cmsDocs.length > 0 ? cmsDocs : qual.documents;
+              const uploadedCount = activeDocs.filter((d) => d.uploaded).length;
               const isPursuing = qual.status === 'Pursuing';
               const isLeft = index % 2 === 0;
 
@@ -205,7 +208,7 @@ export const EducationSection: React.FC = () => {
                       {/* Document Scope Chips & View Action */}
                       <div className="mt-4 pt-3.5 border-t border-surface-border/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          {qual.documents.map((doc) => (
+                          {activeDocs.map((doc) => (
                             <span
                               key={doc.id}
                               className="rounded border border-surface-border/70 bg-surface-muted/50 px-2 py-0.5 font-mono text-[10px] text-text-muted"
@@ -218,7 +221,7 @@ export const EducationSection: React.FC = () => {
                         <div className="flex items-center gap-3 shrink-0">
                           <span className="hidden xl:inline-flex items-center gap-1 font-mono text-[10px] text-text-muted">
                             <FileCheck2 className="h-3 w-3 text-accent-secondary" />
-                            {uploadedCount}/{qual.documents.length}
+                            {uploadedCount}/{activeDocs.length}
                           </span>
 
                           <button

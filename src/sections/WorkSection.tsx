@@ -78,7 +78,7 @@ export const WorkSection: React.FC = () => {
       ...getDocsByCategory(['Project reports']),
     ];
     const baseDocs = featuredProject.award ? [featuredProject.award.certificateDoc] : [];
-    const docs = [...baseDocs, ...cmsProjectDocs];
+    const docs = cmsProjectDocs.length > 0 ? cmsProjectDocs : baseDocs;
     if (docs.length === 0) return;
     setSelectedAwardDoc({
       id: featuredProject.id,
