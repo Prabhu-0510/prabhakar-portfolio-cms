@@ -1,9 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { handleUpload, type HandleUploadBody } from '@vercel/blob/client';
-import { requireAdminSession } from '../_lib/security.js';
+import { requireAdminSession, setNoStoreHeaders } from '../_lib/security.js';
 import { MAX_UPLOAD_SIZE_BYTES } from '../_lib/documentValidation.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  setNoStoreHeaders(res);
+
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
   }
@@ -14,11 +16,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     });
   }
 
-  const session = requireAdminSession(req, res);
-  if (!session) return;
+  const body = (req.body || {}) as HandleUploadBody;
+  let adminEmail = 'admin';
+
+  // Only require browser session cookie for client-token generation.
+  // `blob.upload-completed` callbacks come from Vercel Blob servers and are
+  // authenticated cryptographically via `x-vercel-signature` inside `handleUpload`.
+  if (body.type !== 'blob.upload-completed') {
+    const session = requireAdminSession(req, res);
+    if (!session) return;
+    adminEmail = session.email;
+  }
 
   try {
-    const body = req.body as HandleUploadBody;
     const jsonResponse = await handleUpload({
       body,
       request: req,
@@ -32,12 +42,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           maximumSizeInBytes: MAX_UPLOAD_SIZE_BYTES,
           addRandomSuffix: true,
           tokenPayload: JSON.stringify({
-            adminEmail: session.email,
+            adminEmail,
           }),
         };
-      },
-      onUploadCompleted: async () => {
-        // Document metadata & version records are committed explicitly via /api/admin/documents
       },
     });
 
