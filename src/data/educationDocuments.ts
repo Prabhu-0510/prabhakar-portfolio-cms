@@ -1,0 +1,180 @@
+import { EducationQualification } from '@/types/portfolio';
+
+/**
+ * Centralized Education Qualifications & View-Only Document Configuration.
+ * Exact order:
+ * 1. M.E. Computer Science and Engineering (Pursuing — ID card photo only)
+ * 2. B.Tech Information Technology (Completed — Course completion, Provisional, Semester marksheets)
+ * 3. Diploma in Tool and Die Manufacturing (Completed — Course completion, Semester marksheets)
+ * 4. Class 12 (HSC) (Completed — Marksheet only)
+ * 5. Class 10 (SSLC) (Completed — Marksheet only)
+ *
+ * To activate a document: place the genuine file at `filePath` under `public/` and set `uploaded: true`.
+ */
+export const EDUCATION_QUALIFICATIONS: EducationQualification[] = [
+  {
+    id: 'me',
+    order: 1,
+    level: 'Postgraduate',
+    degree: 'M.E. Computer Science and Engineering',
+    institution: 'Meenakshi Sundharajan Engineering College',
+    boardOrUniversity: null,
+    period: '2026–2028',
+    passingYear: null,
+    grade: null,
+    status: 'Pursuing',
+    highlight: 'My sole ongoing academic qualification; postgraduate focus in Computer Science & Engineering.',
+    documents: [
+      {
+        id: 'me-college-id-card',
+        title: 'College ID Card',
+        category: 'College ID Card',
+        filePath: '/documents/education/me/me-college-id-card.jpg',
+        fileType: 'image',
+        uploaded: true,
+        description: 'Official M.E. Computer Science & Engineering college ID card photo.',
+      },
+    ],
+  },
+  {
+    id: 'btech',
+    order: 2,
+    level: 'Undergraduate',
+    degree: 'B.Tech Information Technology',
+    institution: 'ARM College of Engineering and Technology',
+    boardOrUniversity: 'Anna University, Chennai',
+    period: '2022–2026',
+    passingYear: '2026',
+    grade: 'CGPA 8.12',
+    status: 'Completed',
+    highlight: 'Software engineering, relational databases, full-stack web development, and NEWSCAT final-year project.',
+    documents: [
+      {
+        id: 'btech-provisional-certificate',
+        title: 'Provisional Certificate',
+        category: 'Provisional Certificate',
+        filePath: '/documents/education/btech/btech-provisional-certificate.jpg',
+        fileType: 'image',
+        uploaded: true,
+        description: 'Anna University B.Tech Information Technology provisional degree certificate.',
+      },
+      {
+        id: 'btech-consolidated-marksheet',
+        title: 'Consolidated Statement of Grades',
+        category: 'Semester Marksheets',
+        filePath: '/documents/education/btech/btech-consolidated-marksheet.jpg',
+        fileType: 'image',
+        uploaded: true,
+        description: 'Anna University B.Tech Consolidated Statement of Grades (CGPA 8.12, First Class).',
+      },
+      {
+        id: 'btech-semester-marksheets',
+        title: 'Semester Marksheets',
+        category: 'Semester Marksheets',
+        filePath: '/documents/education/btech/btech-semester-marksheets.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'Anna University B.Tech semester-wise grade sheets and examination results (Semesters 1–8).',
+      },
+      {
+        id: 'btech-best-project-award',
+        title: 'Best Project Award Certificate',
+        category: 'Award Certificate',
+        filePath: '/documents/awards/newscat-best-project-award.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'ARM College of Engineering and Technology Best Project Award for NEWSCAT.',
+      },
+    ],
+  },
+  {
+    id: 'diploma',
+    order: 3,
+    level: 'Diploma',
+    degree: 'Diploma in Tool and Die Manufacturing',
+    institution: 'NTTF (Nettur Technical Training Foundation)',
+    boardOrUniversity: 'Nettur Technical Training Foundation (NTTF)',
+    period: '2018–2021',
+    passingYear: '2021',
+    grade: 'CGPA 8.07',
+    status: 'Completed',
+    highlight: 'Precision manufacturing discipline, quality standards, and structured systems design.',
+    documents: [
+      {
+        id: 'diploma-course-completion',
+        title: 'Course Completion Certificate',
+        category: 'Course Completion Certificate',
+        filePath: '/documents/education/diploma/diploma-course-completion.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'NTTF Diploma course completion certificate.',
+      },
+      {
+        id: 'diploma-semester-marksheets',
+        title: 'Semester Marksheets',
+        category: 'Semester Marksheets',
+        filePath: '/documents/education/diploma/diploma-semester-marksheets.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'NTTF Diploma semester marksheets (Semesters 1–6).',
+      },
+      {
+        id: 'nttf-fitter-mechanical-assembly',
+        title: 'Fitter Mechanical Assembly (NSQF Level 3)',
+        category: 'Skill Certificate',
+        filePath: '/documents/education/diploma/nttf-fitter-mechanical-assembly.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'Skill India / NSDC / NTTF certificate for Fitter Mechanical Assembly (CSC/Q0304).',
+      },
+    ],
+  },
+  {
+    id: 'class-12',
+    order: 4,
+    level: 'Higher Secondary',
+    degree: 'Class 12 (HSC)',
+    institution: 'Bharathidasan Matric Hr Sec School, Orikkai, Kancheepuram',
+    boardOrUniversity: 'State Board of School Examinations, Tamil Nadu',
+    period: '2018',
+    passingYear: '2018',
+    grade: '852 / 1200',
+    status: 'Completed',
+    highlight: 'Completed Higher Secondary (HSC) under Tamil Nadu State Board with 852 / 1200 marks.',
+    documents: [
+      {
+        id: 'class-12-marksheet',
+        title: 'Class 12 Marksheet',
+        category: 'Marksheet',
+        filePath: '/documents/education/class-12/class-12-marksheet.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'Official Class 12 (HSC) marksheet.',
+      },
+    ],
+  },
+  {
+    id: 'class-10',
+    order: 5,
+    level: 'Secondary School',
+    degree: 'Class 10 (SSLC)',
+    institution: 'Sri Bharathi Vidhyashram Matric School, Agarapalayam, Tiruvannamalai Dt',
+    boardOrUniversity: 'State Board of School Examinations, Tamil Nadu',
+    period: '2016',
+    passingYear: '2016',
+    grade: '425 / 500',
+    status: 'Completed',
+    highlight: 'Completed Secondary School Leaving Certificate (SSLC) under Tamil Nadu State Board with 425 / 500 marks.',
+    documents: [
+      {
+        id: 'class-10-marksheet',
+        title: 'Class 10 Marksheet',
+        category: 'Marksheet',
+        filePath: '/documents/education/class-10/class-10-marksheet.pdf',
+        fileType: 'pdf',
+        uploaded: true,
+        description: 'Official Class 10 (SSLC) marksheet.',
+      },
+    ],
+  },
+];

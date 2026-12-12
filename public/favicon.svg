@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="pa-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <linearGradient id="pa-stroke" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.85" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#07080C" stroke="url(#pa-stroke)" stroke-width="2.5" />
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="#11131A" />
+  <path d="M18 44V20H28.5C33.2 20 36 22.7 36 26.8C36 30.9 33.2 33.6 28.5 33.6H23V44H18ZM23 29.4H28.1C30.2 29.4 31.2 28.4 31.2 26.8C31.2 25.2 30.2 24.2 28.1 24.2H23V29.4Z" fill="#E8EAF0" />
+  <path d="M35.5 44L41.8 20H46.6L52.8 44H47.9L46.7 38.8H41.6L40.4 44H35.5ZM42.5 34.8H45.8L44.2 27.2L42.5 34.8Z" fill="url(#pa-grad)" />
+  <circle cx="51" cy="14" r="2.5" fill="#22D3EE" />
+</svg>
