@@ -24,6 +24,51 @@ interface UploadDocumentModalProps {
 }
 
 const MAX_BYTES = 15 * 1024 * 1024;
+const DIRECT_UPLOAD_LIMIT = 4 * 1024 * 1024;
+
+function uploadPdfDirectViaServer(
+  file: File,
+  onProgress: (percent: number) => void
+): Promise<{ url: string; pathname: string }> {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', '/api/admin/blob-upload', true);
+    xhr.withCredentials = true;
+    xhr.timeout = 45000;
+    xhr.setRequestHeader('Content-Type', 'application/pdf');
+    xhr.setRequestHeader('x-file-name', encodeURIComponent(file.name));
+
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable && event.total > 0) {
+        // Reserve 90–100% for Vercel Blob server handoff
+        const pct = Math.min(90, Math.round((event.loaded / event.total) * 90));
+        onProgress(pct);
+      }
+    };
+
+    xhr.onload = () => {
+      try {
+        const data = JSON.parse(xhr.responseText || '{}') as {
+          url?: string;
+          pathname?: string;
+          error?: string;
+        };
+        if (xhr.status >= 200 && xhr.status < 300 && data.url && data.pathname) {
+          onProgress(100);
+          resolve({ url: data.url, pathname: data.pathname });
+        } else {
+          reject(new Error(data.error || `Upload failed with status ${xhr.status}.`));
+        }
+      } catch {
+        reject(new Error(`Upload failed with status ${xhr.status}.`));
+      }
+    };
+
+    xhr.onerror = () => reject(new Error('Network error while uploading PDF.'));
+    xhr.ontimeout = () => reject(new Error('Upload timed out. Please retry.'));
+    xhr.send(file);
+  });
+}
 
 export const UploadDocumentModal: React.FC<UploadDocumentModalProps> = ({
   isOpen,
@@ -148,17 +193,28 @@ export const UploadDocumentModal: React.FC<UploadDocumentModalProps> = ({
 
       if (!file) return;
 
-      // Upload to a unique Vercel Blob path so existing published files are never overwritten prematurely
-      const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
-      const uniquePathname = `portfolio-docs/${Date.now()}-${safeName}`;
+      let blob: { url: string; pathname: string };
 
-      const blob = await upload(uniquePathname, file, {
-        access: 'public',
-        handleUploadUrl: '/api/admin/blob-upload',
-        onUploadProgress: (progress) => {
-          setUploadProgress(Math.round(progress.percentage));
-        },
-      });
+      if (file.size <= DIRECT_UPLOAD_LIMIT) {
+        blob = await uploadPdfDirectViaServer(file, setUploadProgress);
+      } else {
+        // Client upload for larger PDFs (4–15 MB); omit streaming progress to avoid browser ReadableStream/duplex stalls
+        setUploadProgress(25);
+        const safeName = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
+        const uniquePathname = `portfolio-docs/${Date.now()}-${safeName}`;
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 60000);
+        try {
+          blob = await upload(uniquePathname, file, {
+            access: 'public',
+            handleUploadUrl: '/api/admin/blob-upload',
+            abortSignal: controller.signal,
+          });
+          setUploadProgress(100);
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
+      }
 
       if (mode === 'replace' && existingDoc) {
         const res = await fetch('/api/admin/documents', {
@@ -390,7 +446,11 @@ export const UploadDocumentModal: React.FC<UploadDocumentModalProps> = ({
             {submitting && (mode === 'create' || mode === 'replace') && (
               <div className="space-y-1.5">
                 <div className="flex justify-between font-mono text-xs text-accent-secondary">
-                  <span>Uploading PDF to Vercel Blob...</span>
+                  <span>
+                    {uploadProgress < 100
+                      ? 'Uploading PDF to Vercel Blob...'
+                      : 'Saving document record...'}
+                  </span>
                   <span>{uploadProgress}%</span>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-background">
