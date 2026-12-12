@@ -100,7 +100,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (err instanceof Error && err.message === 'PAYLOAD_TOO_LARGE') {
         return res.status(413).json({ error: 'Direct upload exceeds 4 MB limit.' });
       }
-      return res.status(500).json({ error: 'Failed to store PDF in Vercel Blob.' });
+      const rawMessage =
+        err instanceof Error && err.message ? err.message : 'Failed to store PDF in Vercel Blob.';
+      const safeMessage = rawMessage.replace(/vercel_blob_[a-zA-Z0-9_-]+/g, '[redacted]');
+      return res.status(500).json({ error: safeMessage });
     }
   }
 
